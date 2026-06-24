@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AnimatedBanner from "@/components/AnimatedBanner";
+import { OffCanvasProvider } from "@/context/CartContext";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -26,13 +27,16 @@ export default function RootLayout({ children }) {
     >
   
       <body className="min-h-full flex flex-col">
+        <OffCanvasProvider>
             <AnimatedBanner/>
+            
       <Navbar/>
+
       {children}
-      
+
 
         <Footer />
-
+</OffCanvasProvider>
       </body>
 
     </html>

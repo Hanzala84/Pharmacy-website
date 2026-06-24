@@ -1,13 +1,23 @@
+"use client"
 import HeroSwiper from '@/components/HeroSlidder'
 import React from 'react'
 import Category from '@/components/Category'
 import Image from 'next/image'
 import ProductSlider from '@/components/ProductSlider'
+import { useContext } from 'react'
+import { offCanvasContext } from '@/context/CartContext'
+import CartSidebar from '@/components/Cart'
 function page() {
+  const { isOpenCanvas, setOpenCanvas } = useContext(offCanvasContext);
+
+  // 2. Console par check karna
+  console.log("Current state of canvas:", isOpenCanvas); 
+  // Shuru mein yeh terminal/browser console par 'false' dikhayega
   return (
     <div className="w-full flex flex-col gap-10">
       <HeroSwiper />
       <Category />
+   <CartSidebar/>
 
       
       <div className="w-full max-w-6xl mx-auto px-4 flex flex-col gap-6">
@@ -52,7 +62,8 @@ function page() {
         </div>
 
       </div>
-      <ProductSlider />
+      <ProductSlider/>
+    
     </div>
   )
 }
